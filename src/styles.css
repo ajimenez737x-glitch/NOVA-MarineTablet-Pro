@@ -1,0 +1,273 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * NOVA The Marine Tablet PRO — premium brand system.
+ * Palette: Deep Navy Blue, Polished Silver, Ice Blue, and Warm Sand.
+ * Typography: Outfit (display) + Inter (sans).
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sand: var(--sand);
+  --color-cement: var(--cement);
+  --color-copper: var(--copper);
+  --font-display: "Outfit", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.375rem;
+  /* Deep Navy Background */
+  --background: #020813;
+  /* Polished Silver/White Foreground */
+  --foreground: #f1f5f9;
+  --card: #081121;
+  --card-foreground: #f1f5f9;
+  --popover: #081121;
+  --popover-foreground: #f1f5f9;
+  /* Ice Blue as Primary */
+  --primary: #0ea5e9;
+  --primary-foreground: #020813;
+  /* Muted Dark Navy for secondary */
+  --secondary: #0c162b;
+  --secondary-foreground: #f1f5f9;
+  --muted: #11203b;
+  --muted-foreground: #94a3b8;
+  /* Warm Sand as Accent (Replaced with White) */
+  --accent: #ffffff;
+  --accent-foreground: #020813;
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: #1e293b;
+  --input: #1e293b;
+  --ring: #0ea5e9;
+  --sand: #ffffff;
+  --cement: #94a3b8;
+  --copper: #b08660;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: #0ea5e9;
+    color: #ffffff;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* Reveal-on-scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-delay-1 {
+    transition-delay: 0.1s;
+  }
+  .reveal-delay-2 {
+    transition-delay: 0.22s;
+  }
+  .reveal-delay-3 {
+    transition-delay: 0.34s;
+  }
+
+  /* Underline link */
+  .link-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Hairline divider */
+  .hairline {
+    height: 1px;
+    background: var(--color-border);
+  }
+
+  /* Hero fade-in for text reveal */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .animate-rise {
+    animation: rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .animate-fade {
+    animation: fadeIn 1.6s ease-out both;
+  }
+
+  /* Image hover zoom */
+  .img-hover {
+    overflow: hidden;
+  }
+  .img-hover img {
+    transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .img-hover:hover img {
+    transform: scale(1.05);
+  }
+
+  /* Marquee for testimonials */
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .animate-marquee {
+    animation: marquee 60s linear infinite;
+  }
+
+  /* ─── Hero Canvas (scroll-driven frame animation) ─── */
+  .hero-canvas-container {
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    overflow: hidden;
+    background: #030d1c;
+  }
+
+  /* GSAP ScrollTrigger injects a .pin-spacer wrapper — match its bg to prevent gaps */
+  .pin-spacer {
+    background: #030d1c !important;
+  }
+
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Loading indicator */
+  .hero-loader {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: #020813;
+  }
+  .hero-loader__track {
+    width: min(280px, 60vw);
+    height: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .hero-loader__bar {
+    height: 100%;
+    background: #0ea5e9;
+    border-radius: 999px;
+    transition: width 0.2s ease-out;
+  }
+  .hero-loader__text {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* Hero overlay content fade-out during scroll */
+  .hero-overlay {
+    transition: opacity 0.1s linear;
+    will-change: opacity;
+  }
+}
